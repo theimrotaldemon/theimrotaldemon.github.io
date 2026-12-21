@@ -247,8 +247,8 @@
         <h2>Overview</h2>
         <p class="bigp">${esc(p.overview)}</p>
         <h2>Gallery</h2>
-        <div class="gal" id="gal" tabindex="0" aria-label="Project gallery"><figure>${thumb(p, 0)}<figcaption>Cover</figcaption></figure>${gallery(p).map(g => `<figure>${g.svg}<figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>
-        <p class="note" style="margin:-4px 0 8px">Gallery images are illustrated mock-ups, not real screenshots.</p>
+        <div class="gal" id="gal" tabindex="0" aria-label="Project gallery"><figure>${thumb(p, 0)}<figcaption>${p.gallery && p.gallery.length ? "Start menu" : "Cover"}</figcaption></figure>${(p.gallery && p.gallery.length ? p.gallery.map(g => `<figure><img src="${esc(g.src)}" alt="${esc(p.title + ": " + g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`) : gallery(p).map(g => `<figure>${g.svg}<figcaption>${esc(g.caption)}</figcaption></figure>`)).join("")}</div>
+        <p class="note" style="margin:-4px 0 8px">${p.gallery && p.gallery.length ? "Screenshots of the real app." : "Gallery images are illustrated mock-ups, not real screenshots."}</p>
         <div class="galnav"><button type="button" id="gPrev" aria-label="Previous image">←</button><button type="button" id="gNext" aria-label="Next image">→</button></div>
         ${p.features.length ? `<h2>What it does</h2>
         <ul class="feats">${p.features.map(f => `<li>${ico.check}<span>${esc(f)}</span></li>`).join("")}</ul>` : ""}

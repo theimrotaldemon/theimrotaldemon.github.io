@@ -412,3 +412,4 @@ h2 { font-weight: 700 }
 .feat .card:first-child .thumb { background: #05070d }
 .feat .card:first-child .thumb img { object-fit: contain }
 .hero .kicker { font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; color: #fff; margin: -6px 0 14px; letter-spacing: -.01em }
+.gal figure img { width: 100%; height: 100%; object-fit: cover; display: block }

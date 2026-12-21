@@ -7,7 +7,8 @@
    - projects:   one entry per project (copy an entry to add a new one).
                  Projects show in the order listed here.
                  Optional fields: date ("2026-05"), level, challenge, learned,
-                 links.code / links.demo (show buttons), image.
+                 links.code / links.demo (show buttons), image,
+                 gallery: [{ src, caption }] for real screenshots.
    - tracks:     learning roadmaps on the Learning page
    - journal:    "now building" notes on the Learning page (date optional)
    - journey:    areas of work on the About page
@@ -58,13 +59,24 @@ window.SITE = {
       category: "desktop",
       status: "Main project",
       featured: true,
-      summary: "One of my main desktop projects, built together with Claude.",
+      summary: "A custom desktop shell for Windows with its own dock, start menu and instant search, built together with Claude.",
       overview:
-        "DeskForge is a flagship desktop app in this portfolio. A full write-up with features, screenshots and the tools behind it is coming soon.",
-      features: [],
-      tech: [],
+        "DeskForge replaces the everyday Windows launch experience with a cleaner, modern one. A floating dock holds pinned apps and a search box, a start menu shows pinned apps, the clock and every installed app in A to Z order, and one search box finds apps, settings, files and web results with a preview panel beside them.",
+      features: [
+        "Floating dock with pinned apps and search",
+        "Start menu with pinned apps, clock and date",
+        "All-apps list grouped A to Z",
+        "Search across apps, settings, files and the web",
+        "Preview panel with a one-click Open",
+        "Settings, lock, sleep, sign-out, restart and power buttons"
+      ],
+      tech: ["Windows", "Desktop UI"],
       links: { code: "", demo: "" },
-      image: "images/deskforge.jpg"
+      image: "images/deskforge-start-menu.jpg",
+      gallery: [
+        { src: "images/deskforge-dock.jpg", caption: "The dock" },
+        { src: "images/deskforge-search.jpg", caption: "Search with preview" }
+      ]
     },
     {
       slug: "nexus-desktop",
