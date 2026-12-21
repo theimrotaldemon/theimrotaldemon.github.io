@@ -420,6 +420,7 @@
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
     closeMenu();
+    track(h);
     const root = document.documentElement;
     root.style.scrollBehavior = "auto"; window.scrollTo(0, 0); root.style.scrollBehavior = "";
     app.focus({ preventScroll: true });
@@ -503,6 +504,25 @@
   document.getElementById("footMail").innerHTML = `${esc(S.owner.email)}${S.owner.githubUrl ? `<br><a href="${esc(S.owner.githubUrl)}" target="_blank" rel="noopener" style="color:#c8cde0">${esc(S.owner.github)}</a>` : ""}`;
   document.getElementById("footTag").textContent = S.owner.role;
   document.getElementById("year").textContent = `© ${new Date().getFullYear()} ${S.owner.name} · LEARN & FUN`;
+
+  /* visitor stats: GoatCounter, counting each page of this one-page site separately */
+  const gc = S.analytics && S.analytics.goatcounter;
+  const gcQueue = [];
+  function track(h) {
+    if (!gc) return;
+    const path = "/" + (h === "home" ? "" : h);
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title: document.title });
+    else gcQueue.push({ path, title: document.title });
+  }
+  if (gc && /^[a-z0-9-]+$/i.test(gc) && /^https?:$/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname)) {
+    window.goatcounter = { no_onload: true };
+    const sc = document.createElement("script");
+    sc.async = true;
+    sc.src = "https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter = `https://${gc}.goatcounter.com/count`;
+    sc.onload = () => { while (gcQueue.length) window.goatcounter.count(gcQueue.shift()); };
+    document.head.appendChild(sc);
+  }
 
   window.addEventListener("hashchange", route);
   route();

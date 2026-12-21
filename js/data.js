@@ -38,6 +38,10 @@ window.SITE = {
     available: "Open to collaborations and new ideas"
   },
 
+  // Visitor stats with GoatCounter (free). Sign up at https://www.goatcounter.com/signup
+  // using the code below, then see visits at https://CODE.goatcounter.com. Set to "" to turn off.
+  analytics: { goatcounter: "theimrotaldemon" },
+
   categories: [
     { id: "desktop",   name: "Desktop apps",           blurb: "Windows software in Python, CustomTkinter, C# and WPF." },
     { id: "robotics",  name: "Robotics & electronics", blurb: "ESP32 robots, radar and sensor experiments." },
