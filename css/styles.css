@@ -409,3 +409,6 @@ h2 { font-weight: 700 }
 .box { border-radius: var(--r) }
 .foot { background: #070a14 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .feats li svg { color: #8ea0ff } }
+.feat .card:first-child .thumb { background: #05070d }
+.feat .card:first-child .thumb img { object-fit: contain }
+.hero .kicker { font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; color: #fff; margin: -6px 0 14px; letter-spacing: -.01em }

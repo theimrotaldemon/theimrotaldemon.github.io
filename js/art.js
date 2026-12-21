@@ -474,5 +474,41 @@
     return plan.map(([k, cap], i) => ({ caption: cap, svg: scenes[k](proj, p, rng(proj.slug + k + i)) }));
   }
 
-  window.ART = { art, hero, PAL, gallery };
+  /* ---------- studio render: a lit, product-shot version of a project's drawing (used to make images/*.jpg) ---------- */
+  function render(proj) {
+    const p = PAL[proj.category] || PAL.python;
+    const r = rng(proj.slug + "-render");
+    const body = (draw[proj.category] || draw.python)(p, rng(proj.slug), proj);
+    const id = proj.slug.replace(/[^a-z0-9]/g, "");
+    let bokeh = "";
+    for (let i = 0; i < 14; i++) bokeh += `<circle cx="${(r() * 480).toFixed(0)}" cy="${(r() * 170).toFixed(0)}" r="${(4 + r() * 16).toFixed(1)}" fill="${[p.c, p.a, "#ffffff"][i % 3]}" opacity="${(.06 + r() * .16).toFixed(2)}" filter="url(#bk${id})"/>`;
+    let floor = "";
+    for (let i = -12; i <= 12; i++) floor += `<path d="M240 196L${240 + i * 70} 300" stroke="#fff" stroke-opacity=".05"/>`;
+    for (let i = 0; i < 5; i++) { const y = 200 + i * i * 4.6; floor += `<path d="M0 ${y.toFixed(1)}H480" stroke="#fff" stroke-opacity="${(.03 + i * .012).toFixed(3)}"/>`; }
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+      <defs>
+        <radialGradient id="sp${id}" cx=".5" cy=".18" r=".85"><stop offset="0" stop-color="${p.bg}"/><stop offset=".55" stop-color="${p.b}"/><stop offset="1" stop-color="#05070d"/></radialGradient>
+        <linearGradient id="fl${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+        <radialGradient id="vg${id}" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+        <linearGradient id="rf${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <mask id="mk${id}"><rect width="480" height="300" fill="url(#rf${id})"/></mask>
+        <filter id="ds${id}" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="9"/><feOffset dy="14"/><feComponentTransfer><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="bk${id}"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="gl${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="28"/></filter>
+      </defs>
+      <rect width="480" height="300" fill="url(#sp${id})"/>
+      <ellipse cx="240" cy="150" rx="170" ry="110" fill="${p.c}" opacity=".28" filter="url(#gl${id})"/>
+      ${bokeh}
+      <rect y="196" width="480" height="104" fill="#000" opacity=".25"/>${floor}
+      <rect y="196" width="480" height="104" fill="url(#fl${id})"/>
+      <g transform="translate(36 18) scale(.85)">
+        <g mask="url(#mk${id})" transform="translate(0 ${2 * 262}) scale(1 -1)" opacity=".9">${body}</g>
+        <g filter="url(#ds${id})">${body}</g>
+      </g>
+      <path d="M0 0H480V60C340 30 140 30 0 60Z" fill="#fff" opacity=".035"/>
+      <rect width="480" height="300" fill="url(#vg${id})"/>
+    </svg>`;
+  }
+
+  window.ART = { art, hero, PAL, gallery, render };
 })();

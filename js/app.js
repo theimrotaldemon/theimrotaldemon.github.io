@@ -102,6 +102,7 @@
       <div class="hero-copy rise">
         <span class="pill"><i></i>${esc(S.owner.available)}</span>
         <h1>LEARN <span class="amp">&amp;</span> FUN</h1>
+        <p class="kicker">${esc(S.owner.name)} · software, robotics and research</p>
         <p class="lead">${esc(S.owner.intro)}</p>
         <div class="cta"><a class="btn" href="#projects">Explore projects <span class="arr">${ico.arrow}</span></a><a class="btn ghost" href="#about">About me</a></div>
         <div class="stats"><div><b>${projects.length}</b><span>projects</span></div><div><b>${S.categories.length}</b><span>categories</span></div><div><b>${techs.length}</b><span>tools and technologies</span></div><div><b>${done}</b><span>built</span></div></div>
@@ -246,7 +247,7 @@
         <h2>Overview</h2>
         <p class="bigp">${esc(p.overview)}</p>
         <h2>Gallery</h2>
-        <div class="gal" id="gal" tabindex="0" aria-label="Project gallery"><figure>${thumb(p, 0)}<figcaption>${p.image ? "Photo" : "Concept art"}</figcaption></figure>${gallery(p).map(g => `<figure>${g.svg}<figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>
+        <div class="gal" id="gal" tabindex="0" aria-label="Project gallery"><figure>${thumb(p, 0)}<figcaption>Cover</figcaption></figure>${gallery(p).map(g => `<figure>${g.svg}<figcaption>${esc(g.caption)}</figcaption></figure>`).join("")}</div>
         <p class="note" style="margin:-4px 0 8px">Gallery images are illustrated mock-ups, not real screenshots.</p>
         <div class="galnav"><button type="button" id="gPrev" aria-label="Previous image">←</button><button type="button" id="gNext" aria-label="Next image">→</button></div>
         ${p.features.length ? `<h2>What it does</h2>

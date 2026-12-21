@@ -60,7 +60,7 @@ window.SITE = {
       features: [],
       tech: [],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/deskforge.jpg"
     },
     {
       slug: "nexus-desktop",
@@ -81,7 +81,7 @@ window.SITE = {
       ],
       tech: ["C#", "WPF", ".NET", "Windows"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/nexus-desktop.jpg"
     },
     {
       slug: "student-management-system",
@@ -101,7 +101,7 @@ window.SITE = {
       ],
       tech: ["Python", "CustomTkinter"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/student-management-system.jpg"
     },
     {
       slug: "expense-tracker",
@@ -121,7 +121,7 @@ window.SITE = {
       ],
       tech: ["Python", "CustomTkinter", "JSON"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/expense-tracker.jpg"
     },
     {
       slug: "agent-agency",
@@ -140,7 +140,7 @@ window.SITE = {
       ],
       tech: ["Python", "CustomTkinter", "SQLite"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/agent-agency.jpg"
     },
     {
       slug: "jarvis-assistant",
@@ -158,7 +158,7 @@ window.SITE = {
       ],
       tech: ["Python", "Automation"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/jarvis-assistant.jpg"
     },
     {
       slug: "url-mini-browser",
@@ -176,7 +176,7 @@ window.SITE = {
       ],
       tech: ["Python"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/url-mini-browser.jpg"
     },
 
     /* ---------- Robotics & electronics ---------- */
@@ -199,7 +199,7 @@ window.SITE = {
       ],
       tech: ["ESP32", "Arduino C++", "L298N", "TT motors", "Wi-Fi", "HTML"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/esp32-rc-car.jpg"
     },
     {
       slug: "ultrasonic-radar",
@@ -217,7 +217,7 @@ window.SITE = {
       ],
       tech: ["ESP32", "Ultrasonic sensor", "Servo"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/ultrasonic-radar.jpg"
     },
     {
       slug: "sensor-experiments",
@@ -237,7 +237,7 @@ window.SITE = {
       ],
       tech: ["ESP32", "IR sensor", "Ultrasonic sensor", "Servo", "Buzzer"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/sensor-experiments.jpg"
     },
 
     /* ---------- Websites ---------- */
@@ -257,7 +257,7 @@ window.SITE = {
       ],
       tech: ["HTML", "CSS", "JavaScript"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/nissan-gt-r-website.jpg"
     },
     {
       slug: "autoscout-style-website",
@@ -275,7 +275,7 @@ window.SITE = {
       ],
       tech: ["HTML", "CSS", "JavaScript"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/autoscout-style-website.jpg"
     },
     {
       slug: "aircraft-gallery",
@@ -292,7 +292,7 @@ window.SITE = {
       ],
       tech: ["HTML", "CSS"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/aircraft-gallery.jpg"
     },
     {
       slug: "signal-news",
@@ -309,7 +309,7 @@ window.SITE = {
       ],
       tech: ["Figma", "HTML", "CSS"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/signal-news.jpg"
     },
     {
       slug: "learn-and-fun-portfolio",
@@ -328,7 +328,7 @@ window.SITE = {
       ],
       tech: ["HTML", "CSS", "JavaScript", "SVG"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/learn-and-fun-portfolio.jpg"
     },
 
     /* ---------- Financial research ---------- */
@@ -349,7 +349,7 @@ window.SITE = {
       ],
       tech: ["Excel", "PSX", "Research"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/psx-dividend-research.jpg"
     },
     {
       slug: "psx-broker-comparison",
@@ -367,7 +367,7 @@ window.SITE = {
       ],
       tech: ["Excel", "PSX", "Research"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/psx-broker-comparison.jpg"
     },
     {
       slug: "fauji-foods-analysis",
@@ -384,7 +384,7 @@ window.SITE = {
       ],
       tech: ["Excel", "PSX", "Research"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/fauji-foods-analysis.jpg"
     },
 
     /* ---------- Educational work ---------- */
@@ -405,7 +405,7 @@ window.SITE = {
       ],
       tech: ["Excel", "Mathematics"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/o-level-maths-syllabus-mapping.jpg"
     },
     {
       slug: "maths-exam-preparation",
@@ -422,7 +422,7 @@ window.SITE = {
       ],
       tech: ["Mathematics"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/maths-exam-preparation.jpg"
     },
     {
       slug: "10-day-robotics-course",
@@ -439,7 +439,7 @@ window.SITE = {
       ],
       tech: ["Robotics", "Presentation", "Teaching"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/10-day-robotics-course.jpg"
     },
     {
       slug: "weather-forecasting-presentation",
@@ -455,7 +455,7 @@ window.SITE = {
       ],
       tech: ["Presentation"],
       links: { code: "", demo: "" },
-      image: ""
+      image: "images/weather-forecasting-presentation.jpg"
     }
   ],
 
