@@ -45,6 +45,7 @@ window.SITE = {
 
   categories: [
     { id: "desktop",   name: "Desktop apps",           blurb: "Windows software in Python, CustomTkinter, C# and WPF." },
+    { id: "games",     name: "Games",                  blurb: "Classic arcade games rebuilt in Python." },
     { id: "robotics",  name: "Robotics & electronics", blurb: "ESP32 robots, radar and sensor experiments." },
     { id: "web",       name: "Websites",               blurb: "Showcase sites, galleries and design concepts." },
     { id: "finance",   name: "Financial research",     blurb: "Pakistan Stock Exchange dividend and company research in Excel." },
@@ -160,7 +161,7 @@ window.SITE = {
     },
     {
       slug: "jarvis-assistant",
-      title: "JARVIS Assistant",
+      title: "JARVIS AI Assistant",
       category: "desktop",
       status: "Concept",
       featured: false,
@@ -193,6 +194,44 @@ window.SITE = {
       tech: ["Python"],
       links: { code: "", demo: "" },
       image: "images/url-mini-browser.jpg"
+    },
+
+    /* ---------- Games ---------- */
+    {
+      slug: "python-flappy-bird",
+      title: "Python Flappy Bird",
+      category: "games",
+      status: "Built",
+      featured: false,
+      summary: "My Python version of the tap-to-fly arcade game: keep the bird in the air and slip through the gaps between pipes.",
+      overview:
+        "A Python remake of the classic one-button game. The bird falls under gravity, each tap gives it a lift, and every pair of pipes you pass adds a point.",
+      features: [
+        "One-button flying with gravity",
+        "Endless pipes with gaps to fly through",
+        "Score counter"
+      ],
+      tech: ["Python"],
+      links: { code: "", demo: "" },
+      image: "images/python-flappy-bird.jpg"
+    },
+    {
+      slug: "python-snake",
+      title: "Python Snake",
+      category: "games",
+      status: "Built",
+      featured: false,
+      summary: "The classic Snake game in Python: eat the apples, grow longer and don't run into yourself.",
+      overview:
+        "A Python version of Snake. Steer with the arrow keys, eat apples to grow and score, and the game ends when the snake hits a wall or its own tail.",
+      features: [
+        "Arrow-key controls",
+        "Snake grows with every apple",
+        "Score counter and game over"
+      ],
+      tech: ["Python"],
+      links: { code: "", demo: "" },
+      image: "images/python-snake.jpg"
     },
 
     /* ---------- Robotics & electronics ---------- */
@@ -350,7 +389,7 @@ window.SITE = {
     /* ---------- Financial research ---------- */
     {
       slug: "psx-dividend-research",
-      title: "PSX Dividend Stock Research",
+      title: "PSX Dividend Research Dashboard",
       category: "finance",
       status: "Research",
       featured: true,

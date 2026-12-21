@@ -174,7 +174,34 @@
       <polyline points="${pts.join(" ")}" fill="none" stroke="${p.bg}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
       <rect x="194" y="228" width="80" height="18" rx="9" fill="${p.bg}"/><rect x="282" y="228" width="60" height="18" rx="9" fill="${p.a}"/>`);
     },
-    games(p, r) {
+    games(p, r, proj) {
+      if (/flappy/.test(proj.slug)) {
+        const pipe = (x, gapY) => `<rect x="${x}" y="-10" width="46" height="${gapY - 46}" fill="#5bbf3a"/><rect x="${x - 5}" y="${gapY - 66}" width="56" height="20" rx="3" fill="#6fd64a"/><rect x="${x}" y="${gapY + 46}" width="46" height="300" fill="#5bbf3a"/><rect x="${x - 5}" y="${gapY + 46}" width="56" height="20" rx="3" fill="#6fd64a"/><rect x="${x + 6}" y="-10" width="8" height="${gapY - 46}" fill="#fff" opacity=".25"/><rect x="${x + 6}" y="${gapY + 66}" width="8" height="300" fill="#fff" opacity=".25"/>`;
+        return `${shadow(240, 278, 190, 10)}<rect x="44" y="24" width="392" height="252" rx="14" fill="#2a1d0c"/><svg x="50" y="30" width="380" height="240" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice"><rect width="480" height="300" fill="#4ec0ca"/>
+        <ellipse cx="90" cy="210" rx="70" ry="22" fill="#fff" opacity=".7"/><ellipse cx="360" cy="216" rx="90" ry="24" fill="#fff" opacity=".7"/>
+        <path d="M0 236q40-30 80 0t80 0 80 0 80 0 80 0 80 0v30H0z" fill="#8ed16f" opacity=".6"/>
+        ${pipe(250, 120)}${pipe(400, 170)}
+        <rect y="252" width="480" height="48" fill="#ded895"/><rect y="252" width="480" height="8" fill="#5bbf3a"/>
+        <g class="float" transform="translate(150 140) rotate(-12)">
+          <ellipse cx="0" cy="0" rx="24" ry="19" fill="#f8c630"/><ellipse cx="-6" cy="6" rx="12" ry="7" fill="#fff6c8"/>
+          <ellipse cx="-12" cy="0" rx="11" ry="7" fill="#fbe27a" stroke="#c78f1a" stroke-width="2"/>
+          <circle cx="10" cy="-7" r="7" fill="#fff"/><circle cx="12" cy="-7" r="3" fill="#111"/>
+          <path d="M16 2h16l-4 6h-12z" fill="#f2702b"/><path d="M16 9h12l-4 4h-8z" fill="#d9531e"/></g>
+        <text x="240" y="60" text-anchor="middle" font-family="Inter Tight, Inter, sans-serif" font-weight="800" font-size="40" fill="#fff" stroke="#3a2a10" stroke-width="3" paint-order="stroke">${Math.floor(5 + r() * 20)}</text></svg>`;
+      }
+      if (/snake/.test(proj.slug)) {
+        let grid = "";
+        for (let y = 0; y < 10; y++) for (let x = 0; x < 16; x++) grid += `<rect x="${60 + x * 22.5}" y="${40 + y * 22}" width="22.5" height="22" fill="${(x + y) % 2 ? "#a9d751" : "#a2d149"}"/>`;
+        const body = [[3, 6], [4, 6], [5, 6], [6, 6], [6, 5], [6, 4], [7, 4], [8, 4], [9, 4], [10, 4]];
+        const seg = body.map(([x, y], i) => `<rect x="${62 + x * 22.5}" y="${42 + y * 22}" width="18.5" height="18" rx="6" fill="${i % 2 ? "#4675e8" : "#4f7ff0"}"/>`).join("");
+        return `${shadow(240, 278, 190, 10)}
+        <rect x="50" y="30" width="380" height="240" rx="10" fill="#4a752c"/>${grid}
+        <path d="M${73 + 3 * 22.5} ${53 + 6 * 22}H${73 + 6 * 22.5}V${53 + 4 * 22}H${73 + 10 * 22.5}" fill="none" stroke="#4f7ff0" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>${seg}
+        <circle cx="${78 + 10 * 22.5}" cy="${46 + 4 * 22}" r="3" fill="#fff"/><circle cx="${78 + 10 * 22.5}" cy="${56 + 4 * 22}" r="3" fill="#fff"/>
+        <g class="float"><circle cx="${71 + 13 * 22.5}" cy="${51 + 4 * 22}" r="9" fill="#e7471d"/><path d="M${71 + 13 * 22.5} ${42 + 4 * 22}q4-6 8-4" stroke="#3a7d1d" stroke-width="3" fill="none"/></g>
+        <rect x="60" y="8" width="110" height="26" rx="6" fill="#4a752c"/><circle cx="76" cy="21" r="7" fill="#e7471d"/>
+        <text x="90" y="27" font-family="Inter Tight, Inter, sans-serif" font-weight="800" font-size="16" fill="#fff">${Math.floor(8 + r() * 30)}</text>`;
+      }
       let stars = "";
       for (let i = 0; i < 26; i++) stars += `<circle cx="${(r() * 480).toFixed(0)}" cy="${(r() * 300).toFixed(0)}" r="${(1 + r() * 2.2).toFixed(1)}" fill="#fff" opacity="${(.4 + r() * .6).toFixed(2)}"/>`;
       return `${stars}
@@ -461,12 +488,15 @@
         ${T(424, 254, "2 / 10", 9, "#999", 500, "end")}`);
     }
   };
+  scenes.closeup = proj => art(proj, 1);
+  scenes.night = proj => art(proj, 2);
   const PLAN = {
     desktop:   [["app", "Main window"], ["settings", "Settings screen"]],
     robotics:  [["phone", "Phone control app"], ["wiring", "Wiring layout"]],
     web:       [["site", "Desktop view"], ["mobile", "Mobile view"]],
     finance:   [["sheet", "Research spreadsheet"], ["chart", "Comparison chart"]],
-    education: [["slide", "Presentation slide"], ["sheet", "Planning sheet"]]
+    education: [["slide", "Presentation slide"], ["sheet", "Planning sheet"]],
+    games:     [["closeup", "Close-up"], ["night", "Night mode"]]
   };
   function gallery(proj) {
     const p = PAL[proj.category] || PAL.python;

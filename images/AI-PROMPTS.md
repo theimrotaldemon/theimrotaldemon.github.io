@@ -25,6 +25,8 @@ Shared style to add to every prompt:
 | aircraft-gallery.jpg | An aircraft gallery website on a monitor with large photos of jets in a clean grid |
 | signal-news.jpg | A modern news website design on a laptop and phone, bold headlines, clean layout |
 | learn-and-fun-portfolio.jpg | A portfolio website on a laptop with a dark hero and project cards for robots, apps and websites |
+| python-flappy-bird.jpg | A cute yellow bird flapping between green pipes in a bright pixel-art arcade game on a monitor, score at the top |
+| python-snake.jpg | A classic Snake game on a checkered green board, blue snake chasing a red apple, score in the corner, on a laptop screen |
 | psx-dividend-research.jpg | An Excel spreadsheet comparing dividend stocks 2022 to 2026 with charts, on a laptop at a desk |
 | psx-broker-comparison.jpg | A comparison table of stock brokers in a spreadsheet with green and amber highlights |
 | fauji-foods-analysis.jpg | A company analysis dashboard with charts on a laptop, finance research desk |
