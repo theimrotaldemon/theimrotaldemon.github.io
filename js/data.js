@@ -8,7 +8,8 @@
                  Projects show in the order listed here.
                  Optional fields: date ("2026-05"), level, challenge, learned,
                  links.code / links.demo (show buttons), image,
-                 gallery: [{ src, caption }] for real screenshots.
+                 gallery: [{ src, caption }] for real screenshots,
+                 play: "snake" or "flappy" puts a playable game on the page.
    - tracks:     learning roadmaps on the Learning page
    - journal:    "now building" notes on the Learning page (date optional)
    - journey:    areas of work on the About page
@@ -213,7 +214,8 @@ window.SITE = {
       ],
       tech: ["Python"],
       links: { code: "", demo: "" },
-      image: "images/python-flappy-bird.jpg"
+      image: "images/python-flappy-bird.jpg",
+      play: "flappy"
     },
     {
       slug: "python-snake",
@@ -231,7 +233,8 @@ window.SITE = {
       ],
       tech: ["Python"],
       links: { code: "", demo: "" },
-      image: "images/python-snake.jpg"
+      image: "images/python-snake.jpg",
+      play: "snake"
     },
 
     /* ---------- Robotics & electronics ---------- */

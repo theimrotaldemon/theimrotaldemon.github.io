@@ -77,7 +77,7 @@
     const pic = big && !p.image ? art(p, 2).replace('preserveAspectRatio="xMidYMid slice"', 'preserveAspectRatio="xMidYMid meet"') : thumb(p, 2);
     return `<article class="card" style="animation-delay:${Math.min(i, 8) * 50}ms">
       <div class="thumb"${big ? ` style="background:${(PAL[p.category] || PAL.python).b}"` : ""}>${pic}</div>
-      ${showStar && p.featured ? `<span class="star">Featured</span>` : ""}
+      ${p.play ? `<span class="star">▶ Playable</span>` : showStar && p.featured ? `<span class="star">Featured</span>` : ""}
       <span class="go">${ico.arrow}</span>
       <div class="body">
         <div class="meta"><span class="tag"><i class="dot" style="background:${colorOf(p.category)}"></i>${esc(c.name)}</span>${p.date ? `<span>${esc(fmtMonth(p.date))}</span>` : ""}<span class="st ${stClass(p.status)}">${esc(p.status)}</span></div>
@@ -246,6 +246,7 @@
       <div>
         <h2>Overview</h2>
         <p class="bigp">${esc(p.overview)}</p>
+        ${p.play && window.GAMES && window.GAMES[p.play] ? `<section class="play" aria-label="Play ${esc(p.title)}"><div class="play-head"><h2>Play it now</h2><span class="tag">Runs in your browser</span></div><p class="muted">${esc(window.GAMES[p.play].hint)}</p><div class="game game-${esc(p.play)}" id="game"></div></section>` : ""}
         <h2>Gallery</h2>
         <div class="gal" id="gal" tabindex="0" aria-label="Project gallery"><figure>${thumb(p, 0)}<figcaption>${p.gallery && p.gallery.length ? "Start menu" : "Cover"}</figcaption></figure>${(p.gallery && p.gallery.length ? p.gallery.map(g => `<figure><img src="${esc(g.src)}" alt="${esc(p.title + ": " + g.caption)}" loading="lazy"><figcaption>${esc(g.caption)}</figcaption></figure>`) : gallery(p).map(g => `<figure>${g.svg}<figcaption>${esc(g.caption)}</figcaption></figure>`)).join("")}</div>
         <p class="note" style="margin:-4px 0 8px">${p.gallery && p.gallery.length ? "Screenshots of the real app." : "Gallery images are illustrated mock-ups, not real screenshots."}</p>
@@ -384,7 +385,7 @@
   views.notfound = () => `<section class="wrap nf"><h1>Page not found</h1><p class="muted">That page does not exist, or the project was renamed.</p><div class="row" style="justify-content:center"><a class="btn" href="#home">Go home</a><a class="btn ghost" href="#projects">Browse projects</a></div></section>`;
 
   /* ---------- router ---------- */
-  let current = null;
+  let current = null, stopGame = null;
   const TITLES = { home: "LEARN & FUN", projects: "Projects · LEARN & FUN", learning: "Learning · LEARN & FUN", about: "About · LEARN & FUN", contact: "Contact · LEARN & FUN" };
 
   function route() {
@@ -413,7 +414,12 @@
     if (!html) { html = views.notfound(); nav = ""; document.title = "Not found · LEARN & FUN"; }
     app.innerHTML = `<div class="view">${html}</div>`;
     if (after) after();
-    if (h.startsWith("project-")) bindGallery();
+    if (stopGame) { stopGame(); stopGame = null; }
+    if (h.startsWith("project-")) {
+      bindGallery();
+      const box = document.getElementById("game"), pr = projects.find(x => x.slug === h.slice(8));
+      if (box && pr && window.GAMES[pr.play]) stopGame = window.GAMES[pr.play].mount(box);
+    }
     document.querySelectorAll("#links a").forEach(a => {
       const on = a.dataset.r === nav;
       a.classList.toggle("on", on);
