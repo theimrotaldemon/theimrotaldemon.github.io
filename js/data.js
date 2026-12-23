@@ -291,7 +291,7 @@ window.SITE = {
         "Servo scanning concept"
       ],
       tech: ["ESP32", "Ultrasonic sensor", "Servo"],
-      references: [{ src: "images/ref/ultrasonic-radar.jpg", credit: "Arduino Radar Using Android Mobile App, Hackster.io" }],
+      references: [{ src: "images/ref/ultrasonic-radar.jpg", credit: "Arduino Radar Using Android Mobile App, Hackster.io" }, { src: "images/ref/ultrasonic-radar-2.jpg", credit: "Arduino Radar by Creative NKS" }],
       links: { code: "", demo: "" },
       image: "images/ultrasonic-radar.jpg"
     },
