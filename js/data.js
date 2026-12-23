@@ -10,7 +10,8 @@
                  links.code / links.demo (show buttons), image,
                  gallery: [{ src, caption }] for real screenshots,
                  play: "snake" or "flappy" puts a playable game on the page,
-                 references: [{ src, credit }] for credited inspiration images by others.
+                 references: [{ src, credit }] for credited inspiration images by others,
+                 cover: { photo: true, caption } when the main image is a real photo or screenshot.
    - tracks:     learning roadmaps on the Learning page
    - journal:    "now building" notes on the Learning page (date optional)
    - journey:    areas of work on the About page
@@ -26,10 +27,10 @@ window.SITE = {
     photo: "",
     role: "Developer, maker and learner",
     intro:
-      "LEARN & FUN is where I show what I build: Windows desktop apps in Python and C#, ESP32 robots and sensor experiments, websites, stock-market research and study projects.",
+      "LEARN & FUN is where I show what I build: Windows desktop apps in Python and C#, Arduino and ESP32 robots, sensor experiments, websites, stock-market research and study projects.",
     about: [
       "I learn by building. My biggest projects are desktop apps: DeskForge and NEXUS DESKTOP, a Windows 11-inspired customization app with taskbar tweaks, wallpapers and live PSX stock widgets, written in C# and WPF.",
-      "Away from the desktop I wire up ESP32 boards to drive a Wi-Fi RC car and scan with ultrasonic radar, design websites, research Pakistan Stock Exchange dividend stocks in Excel, and plan lessons such as a 10-day robotics course."
+      "Away from the desktop I build robots: an Arduino Uno RC car with Bluetooth control and an ESP32 ultrasonic radar. I also design websites, research Pakistan Stock Exchange dividend stocks in Excel, and plan lessons such as a 10-day robotics course."
     ],
     email: "abdullahispassionate@gmail.com",
     github: "github.com/theimrotaldemon",
@@ -76,6 +77,7 @@ window.SITE = {
       tech: ["Windows", "Desktop UI"],
       links: { code: "", demo: "" },
       image: "images/deskforge-start-menu.jpg",
+      cover: { photo: true, caption: "Start menu" },
       gallery: [
         { src: "images/deskforge-dock.jpg", caption: "The dock" },
         { src: "images/deskforge-search.jpg", caption: "Search with preview" }
@@ -247,25 +249,26 @@ window.SITE = {
     /* ---------- Robotics & electronics ---------- */
     {
       slug: "esp32-rc-car",
-      title: "ESP32 RC Car",
+      title: "Arduino RC Car",
       category: "robotics",
       status: "Built",
       featured: true,
-      summary: "A four-motor car driven from a phone over Wi-Fi, with a speed slider, horn, lights and obstacle detection.",
+      summary: "A four-wheel robot car built on an Arduino Uno, with a Bluetooth module for wireless control, a horn, lights and obstacle detection.",
       overview:
-        "An ESP32-WROOM board drives four TT motors through an L298N motor driver. The car joins the home Wi-Fi router and serves a web control page with forward, backward, left, right and stop, an adjustable speed slider, a horn and lights. Obstacle detection helps it avoid crashes. A stronger BTS7960 driver is being considered as an upgrade.",
+        "An Arduino Uno drives four TT motors through an L298N motor driver, powered by a three-cell battery pack. A Bluetooth module on the chassis receives the driving commands: forward, backward, left, right and stop, with adjustable speed, a horn and lights. Obstacle detection helps it avoid crashes. A stronger BTS7960 driver is being considered as an upgrade.",
       features: [
-        "Wi-Fi control from a web interface",
+        "Wireless control through a Bluetooth module",
         "Forward, backward, left, right and stop",
-        "Adjustable speed slider",
+        "Adjustable speed",
         "Horn, lights and obstacle detection",
         "Four TT motors on an L298N driver",
-        "Connects through a home router"
+        "Three-cell battery pack on a clear acrylic chassis"
       ],
-      tech: ["ESP32", "Arduino C++", "L298N", "TT motors", "Wi-Fi", "HTML"],
+      tech: ["Arduino Uno", "Arduino C++", "L298N", "TT motors", "Bluetooth"],
       references: [{ src: "images/ref/esp32-rc-car.jpg", credit: "ESP32 Camera Robot Car Kit by TSCINBUNY" }],
       links: { code: "", demo: "" },
-      image: "images/esp32-rc-car.jpg"
+      image: "images/esp32-rc-car-photo.jpg",
+      cover: { photo: true, caption: "The real car, built on an Arduino Uno" }
     },
     {
       slug: "ultrasonic-radar",
@@ -551,11 +554,11 @@ window.SITE = {
     },
     {
       name: "ESP32 and robotics",
-      note: "Motors, sensors and Wi-Fi control",
+      note: "Motors, sensors and wireless control",
       steps: [
         { t: "Sensors, LEDs and buzzers", done: true },
         { t: "Motor drivers and TT motors", done: true },
-        { t: "Wi-Fi web control", done: true },
+        { t: "Bluetooth control", done: true },
         { t: "Servo radar scanning", done: false },
         { t: "BTS7960 high-power driver", done: false }
       ]
@@ -576,13 +579,13 @@ window.SITE = {
     { date: "", title: "NEXUS DESKTOP", text: "Planning .NET compatibility so it runs smoothly on Windows 10 and 11." },
     { date: "", title: "Student Management System", text: "Moving the console version to a CustomTkinter interface." },
     { date: "", title: "Agent Agency", text: "Planning the SQLite database for user accounts." },
-    { date: "", title: "ESP32 RC Car", text: "Considering a BTS7960 driver for more motor power." },
+    { date: "", title: "Arduino RC Car", text: "Considering a BTS7960 driver for more motor power." },
     { date: "", title: "Ultrasonic Radar", text: "Adding a servo so the sensor can sweep." }
   ],
 
   journey: [
     { year: "Desktop", title: "Apps for Windows", text: "Python and CustomTkinter tools, and C# with WPF for NEXUS DESKTOP." },
-    { year: "Robotics", title: "ESP32 builds", text: "A Wi-Fi RC car, an ultrasonic radar and sensor experiments." },
+    { year: "Robotics", title: "Arduino and ESP32 builds", text: "An Arduino RC car, an ESP32 ultrasonic radar and sensor experiments." },
     { year: "Web", title: "Websites", text: "Showcase sites, an offline car browser and design concepts." },
     { year: "Research", title: "Stocks and study", text: "PSX dividend research in Excel and O Level maths planning." }
   ]

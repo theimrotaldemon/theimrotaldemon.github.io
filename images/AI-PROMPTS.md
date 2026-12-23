@@ -17,7 +17,7 @@ Shared style to add to every prompt:
 | agent-agency.jpg | A cyber-themed login screen glowing teal on a dark monitor, futuristic agent badge, sign-up form |
 | jarvis-assistant.jpg | A glowing circular AI assistant orb above a desk, holographic voice waveform, futuristic desktop interface |
 | url-mini-browser.jpg | A tiny minimalist web browser window with an address bar, floating over a desk, soft light |
-| esp32-rc-car.jpg | A four-wheel hobby robot car with an ESP32 board, L298N driver and TT motors, phone beside it showing a Wi-Fi control app with arrow buttons and speed slider |
+| esp32-rc-car-photo.jpg | (Real photo in use.) A four-wheel robot car on a clear acrylic chassis with an Arduino Uno, a Bluetooth module, an L298N driver, yellow TT motor wheels and a three-cell battery pack |
 | ultrasonic-radar.jpg | An ESP32 with an HC-SR04 ultrasonic sensor on a servo, green radar sweep display on a small screen, workbench |
 | sensor-experiments.jpg | A breadboard with an ESP32, IR sensor, ultrasonic sensor, LEDs, buzzer and a potentiometer-controlled servo, colourful jumper wires, macro shot |
 | nissan-gt-r-website.jpg | A website hero on a monitor showing a sports car in dark blue neon with smoke and energy effects |

@@ -409,7 +409,7 @@
         <rect x="222" y="30" width="36" height="6" rx="3" fill="#0b1020"/>
         ${T(240, 62, cut(proj.title, 18), 11, "#fff", 700, "middle")}${T(240, 76, "● Connected", 8, "#5dff9c", 600, "middle")}
         ${pad}
-        <g transform="translate(330 70)"><rect width="110" height="70" rx="10" fill="#fff" opacity=".95"/>${T(12, 22, "Wi-Fi control", 10, p.b, 700)}${bars(r, 12, 34, 2, 80, p.b)}</g>
+        <g transform="translate(330 70)"><rect width="110" height="70" rx="10" fill="#fff" opacity=".95"/>${T(12, 22, (proj.tech || []).includes("Bluetooth") ? "Bluetooth control" : "Wi-Fi control", 10, p.b, 700)}${bars(r, 12, 34, 2, 80, p.b)}</g>
         <g transform="translate(40 170)"><rect width="110" height="70" rx="10" fill="#fff" opacity=".95"/>${T(12, 22, cut((proj.tech || [])[0] || "ESP32", 14), 10, p.b, 700)}${bars(r, 12, 34, 2, 80, p.b)}</g>`);
     },
     wiring(proj, p, r) {
@@ -419,7 +419,7 @@
       const spots = [[100, 70], [380, 70], [100, 268], [380, 268]];
       return frame(p, r, `${shadow(240, 284, 200, 10)}
         <rect x="52" y="104" width="376" height="152" rx="8" fill="#f4f1ea"/>${holes}
-        <rect x="190" y="132" width="100" height="58" rx="6" fill="#0b2e28"/><rect x="204" y="140" width="56" height="40" rx="3" fill="#c9ced6"/>${T(232, 165, "ESP32", 10, "#5b6270", 800, "middle")}
+        ${(proj.tech || []).includes("Arduino Uno") ? `<rect x="186" y="128" width="108" height="66" rx="5" fill="#1f5fa8"/><rect x="196" y="134" width="70" height="8" fill="#111"/><rect x="230" y="156" width="40" height="14" rx="2" fill="#222"/>${T(212, 182, "UNO", 10, "#fff", 800, "middle")}` : `<rect x="190" y="132" width="100" height="58" rx="6" fill="#0b2e28"/><rect x="204" y="140" width="56" height="40" rx="3" fill="#c9ced6"/>${T(232, 165, "ESP32", 10, "#5b6270", 800, "middle")}`}
         <rect x="90" y="196" width="60" height="36" rx="4" fill="#c0392b"/>${T(120, 219, "DRIVER", 8, "#fff", 700, "middle")}
         <rect x="330" y="196" width="60" height="30" rx="15" fill="#1f6fd1"/><circle cx="350" cy="211" r="9" fill="#cfd8e3"/><circle cx="372" cy="211" r="9" fill="#cfd8e3"/>
         <g fill="none" stroke-width="3" stroke-linecap="round"><path d="M200 190c-20 20-50 10-60 6" stroke="#ff6a3d"/><path d="M280 190c20 14 40 10 52 10" stroke="#ffd447"/><path d="M240 132c0-20 60-30 90-22" stroke="#2bb5a0"/><path d="M220 132c0-24-60-30-90-24" stroke="#6b4cf0"/></g>
