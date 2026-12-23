@@ -11,7 +11,8 @@
                  gallery: [{ src, caption }] for real screenshots,
                  play: "snake" or "flappy" puts a playable game on the page,
                  references: [{ src, credit }] for credited inspiration images by others,
-                 cover: { photo: true, caption } when the main image is a real photo or screenshot.
+                 cover: { photo: true, caption } when the main image is a real photo or screenshot,
+                 or cover: { concept: true, caption } for a concept design; concepts: [{ src, caption }] adds more.
    - tracks:     learning roadmaps on the Learning page
    - journal:    "now building" notes on the Learning page (date optional)
    - journey:    areas of work on the About page
@@ -103,7 +104,8 @@ window.SITE = {
       tech: ["C#", "WPF", ".NET", "Windows"],
       references: [{ src: "images/ref/nexus-desktop.jpg", credit: "PowerToys, Windhawk, Rainmeter: 2026 Customization Stack" }],
       links: { code: "", demo: "" },
-      image: "images/nexus-desktop.jpg"
+      image: "images/concept/nexus-desktop.jpg",
+      cover: { concept: true, caption: "Concept design" }
     },
     {
       slug: "student-management-system",
@@ -124,7 +126,9 @@ window.SITE = {
       tech: ["Python", "CustomTkinter"],
       references: [{ src: "images/ref/student-management-system.jpg", credit: "School Admin Dashboard by Dasha Kobylynska on Dribbble" }],
       links: { code: "", demo: "" },
-      image: "images/student-management-system.jpg"
+      image: "images/concept/student-main-window.jpg",
+      cover: { concept: true, caption: "Concept design" },
+      concepts: [{ src: "images/concept/student-marks-screen.jpg", caption: "Concept design: marks screen" }]
     },
     {
       slug: "expense-tracker",
@@ -145,7 +149,8 @@ window.SITE = {
       tech: ["Python", "CustomTkinter", "JSON"],
       references: [{ src: "images/ref/expense-tracker.jpg", credit: "Neon, Next-Gen Finance Platform" }],
       links: { code: "", demo: "" },
-      image: "images/expense-tracker.jpg"
+      image: "images/concept/expense-tracker.jpg",
+      cover: { concept: true, caption: "Concept design" }
     },
     {
       slug: "agent-agency",
@@ -165,7 +170,8 @@ window.SITE = {
       tech: ["Python", "CustomTkinter", "SQLite"],
       references: [{ src: "images/ref/agent-agency.jpg", credit: "Login/Signup Screens by Vivek Kaklotar on Dribbble" }],
       links: { code: "", demo: "" },
-      image: "images/agent-agency.jpg"
+      image: "images/concept/agent-agency.jpg",
+      cover: { concept: true, caption: "Concept design" }
     },
     {
       slug: "jarvis-assistant",
@@ -328,7 +334,8 @@ window.SITE = {
       ],
       tech: ["HTML", "CSS", "JavaScript"],
       links: { code: "", demo: "" },
-      image: "images/nissan-gt-r-website.jpg"
+      image: "images/concept/nissan-gt-r-website.jpg",
+      cover: { concept: true, caption: "Concept design" }
     },
     {
       slug: "autoscout-style-website",
@@ -346,7 +353,8 @@ window.SITE = {
       ],
       tech: ["HTML", "CSS", "JavaScript"],
       links: { code: "", demo: "" },
-      image: "images/autoscout-style-website.jpg"
+      image: "images/concept/autoscout-style-website.jpg",
+      cover: { concept: true, caption: "Concept design" }
     },
     {
       slug: "aircraft-gallery",
@@ -363,7 +371,8 @@ window.SITE = {
       ],
       tech: ["HTML", "CSS"],
       links: { code: "", demo: "" },
-      image: "images/aircraft-gallery.jpg"
+      image: "images/concept/aircraft-gallery.jpg",
+      cover: { concept: true, caption: "Concept design" }
     },
     {
       slug: "signal-news",
