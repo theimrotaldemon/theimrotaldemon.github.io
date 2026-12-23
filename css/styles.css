@@ -433,3 +433,5 @@ h2 { font-weight: 700 }
 .pad [aria-label=Down] { grid-column: 2; grid-row: 2 }
 .pad [aria-label=Right] { grid-column: 3; grid-row: 2 }
 @media (hover: hover) and (pointer: fine) { .pad { display: none } }
+.gal figure.ref { background: #fff } .gal figure.ref img { object-fit: contain }
+.gal figure.ref figcaption { right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: rgb(255 255 255 / .92); color: #0d1020 }

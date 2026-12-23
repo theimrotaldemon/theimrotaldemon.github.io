@@ -9,7 +9,8 @@
                  Optional fields: date ("2026-05"), level, challenge, learned,
                  links.code / links.demo (show buttons), image,
                  gallery: [{ src, caption }] for real screenshots,
-                 play: "snake" or "flappy" puts a playable game on the page.
+                 play: "snake" or "flappy" puts a playable game on the page,
+                 references: [{ src, credit }] for credited inspiration images by others.
    - tracks:     learning roadmaps on the Learning page
    - journal:    "now building" notes on the Learning page (date optional)
    - journey:    areas of work on the About page
@@ -98,6 +99,7 @@ window.SITE = {
         "Dashboard and settings system"
       ],
       tech: ["C#", "WPF", ".NET", "Windows"],
+      references: [{ src: "images/ref/nexus-desktop.jpg", credit: "PowerToys, Windhawk, Rainmeter: 2026 Customization Stack" }],
       links: { code: "", demo: "" },
       image: "images/nexus-desktop.jpg"
     },
@@ -118,6 +120,7 @@ window.SITE = {
         "Console version, now moving to CustomTkinter"
       ],
       tech: ["Python", "CustomTkinter"],
+      references: [{ src: "images/ref/student-management-system.jpg", credit: "School Admin Dashboard by Dasha Kobylynska on Dribbble" }],
       links: { code: "", demo: "" },
       image: "images/student-management-system.jpg"
     },
@@ -138,6 +141,7 @@ window.SITE = {
         "Three-dot menu"
       ],
       tech: ["Python", "CustomTkinter", "JSON"],
+      references: [{ src: "images/ref/expense-tracker.jpg", credit: "Neon, Next-Gen Finance Platform" }],
       links: { code: "", demo: "" },
       image: "images/expense-tracker.jpg"
     },
@@ -157,6 +161,7 @@ window.SITE = {
         "CustomTkinter interface"
       ],
       tech: ["Python", "CustomTkinter", "SQLite"],
+      references: [{ src: "images/ref/agent-agency.jpg", credit: "Login/Signup Screens by Vivek Kaklotar on Dribbble" }],
       links: { code: "", demo: "" },
       image: "images/agent-agency.jpg"
     },
@@ -175,6 +180,7 @@ window.SITE = {
         "Assistant functions and automation ideas"
       ],
       tech: ["Python", "Automation"],
+      references: [{ src: "images/ref/jarvis-assistant.jpg", credit: "AI Personal Assistant by KeepClaw" }],
       links: { code: "", demo: "" },
       image: "images/jarvis-assistant.jpg"
     },
@@ -193,6 +199,7 @@ window.SITE = {
         "Python desktop application"
       ],
       tech: ["Python"],
+      references: [{ src: "images/ref/url-mini-browser.jpg", credit: "BetterWeb Browser" }],
       links: { code: "", demo: "" },
       image: "images/url-mini-browser.jpg"
     },
@@ -256,6 +263,7 @@ window.SITE = {
         "Connects through a home router"
       ],
       tech: ["ESP32", "Arduino C++", "L298N", "TT motors", "Wi-Fi", "HTML"],
+      references: [{ src: "images/ref/esp32-rc-car.jpg", credit: "ESP32 Camera Robot Car Kit by TSCINBUNY" }],
       links: { code: "", demo: "" },
       image: "images/esp32-rc-car.jpg"
     },
@@ -274,6 +282,7 @@ window.SITE = {
         "Servo scanning concept"
       ],
       tech: ["ESP32", "Ultrasonic sensor", "Servo"],
+      references: [{ src: "images/ref/ultrasonic-radar.jpg", credit: "Arduino Radar Using Android Mobile App, Hackster.io" }],
       links: { code: "", demo: "" },
       image: "images/ultrasonic-radar.jpg"
     },
@@ -294,6 +303,7 @@ window.SITE = {
         "Sensor-based automation"
       ],
       tech: ["ESP32", "IR sensor", "Ultrasonic sensor", "Servo", "Buzzer"],
+      references: [{ src: "images/ref/sensor-experiments.jpg", credit: "ESP32 Obstacle Detection with IR and Ultrasonic Sensors, Cirkit Designer" }],
       links: { code: "", demo: "" },
       image: "images/sensor-experiments.jpg"
     },
